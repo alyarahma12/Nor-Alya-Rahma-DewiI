@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tugas 4 — Sistem KUB | Nor Alya Rahma Dewi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink-tua:#831843;
+  --pink-sedang:#be185d;
+  --pink-cerah:#ec4899;
+  --pink-lembut:#fce7f3;
+  --kertas:#fff6fa;
+  --garis:#fbcfe8;
+  --teks:#3b1d2e;
+  --redam:#835a70;
+  --aksen:#f472b6;
+  --putih:#ffffff;
+  --w:275px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Figtree',system-ui,sans-serif;
+  background:linear-gradient(160deg,#fff6fa 0%,#ffe9f3 100%);
+  color:var(--teks);
+  line-height:1.6;
+  min-height:100vh;
+}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--aksen);outline-offset:2px}
+
+/* Kupu-kupu dekoratif background */
+.bg-butterfly{
+  position:fixed;
+  pointer-events:none;
+  opacity:.16;
+  z-index:0;
+  animation:floatButterfly 8s ease-in-out infinite;
+}
+.bg-butterfly.b1{top:24px;right:28px;width:68px;transform:rotate(14deg)}
+.bg-butterfly.b2{bottom:24px;right:40px;width:84px;transform:rotate(-16deg);animation-delay:-3.5s}
+@keyframes floatButterfly{
+  0%,100%{transform:translateY(0) rotate(0deg)}
+  50%{transform:translateY(-10px) rotate(5deg)}
+}
+
+/* Sidebar */
+.side{
+  position:fixed;
+  inset:0 auto 0 0;
+  width:var(--w);
+  background:linear-gradient(180deg,#831843 0%,#9d174d 60%,#be185d 100%);
+  color:#fde7f3;
+  overflow-y:auto;
+  z-index:40;
+  padding:20px 14px 28px;
+  transition:transform .25s;
+  box-shadow:6px 0 28px rgba(131,24,67,.16);
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:4px 8px 18px;
+  border-bottom:1px solid rgba(255,255,255,.18);
+  margin-bottom:14px;
+}
+.brand b{
+  display:grid;
+  place-items:center;
+  width:40px;
+  height:40px;
+  border-radius:12px;
+  background:linear-gradient(135deg,#fbcfe8,#f472b6);
+  color:var(--pink-tua);
+  font-size:15px;
+  flex-shrink:0;
+  box-shadow:0 4px 12px rgba(0,0,0,.15);
+}
+.brand span{font-weight:700;color:#fff;font-size:15.5px;line-height:1.25}
+.brand small{display:block;font-weight:400;font-size:12px;color:#fbcfe8}
+.side h2{
+  font-size:12px;
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  color:#f9a8d4;
+  padding:14px 10px 6px;
+}
+.side a{
+  display:block;
+  padding:9px 12px;
+  border-radius:10px;
+  text-decoration:none;
+  font-size:14.5px;
+  color:#fce7f3;
+  margin-bottom:3px;
+  transition:background .18s ease,color .18s ease;
+}
+.side a:hover{background:rgba(255,255,255,.12)}
+.side a[aria-current="page"]{
+  background:var(--pink-lembut);
+  color:var(--pink-tua);
+  font-weight:600;
+  box-shadow:inset 4px 0 0 var(--pink-cerah);
+}
+.side a.back-home{
+  background:rgba(251,207,232,.18);
+  color:#fff;
+  font-weight:600;
+  border:1px solid rgba(251,207,232,.4);
+  margin-bottom:6px;
+}
+.side a.back-home:hover{background:#fbcfe8;color:var(--pink-tua)}
+
+.burger{
+  display:none;
+  position:fixed;
+  top:12px;
+  left:12px;
+  z-index:50;
+  width:44px;
+  height:44px;
+  border:0;
+  border-radius:12px;
+  background:var(--pink-tua);
+  color:#fff;
+  font-size:22px;
+  cursor:pointer;
+  box-shadow:0 6px 16px rgba(131,24,67,.25);
+}
+.scrim{display:none}
+
+/* Konten */
+main{
+  margin-left:var(--w);
+  padding:32px clamp(16px,4vw,48px) 64px;
+  max-width:1180px;
+  position:relative;
+  z-index:1;
+}
+.head{margin-bottom:22px;max-width:78ch}
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:var(--pink-lembut);
+  color:var(--pink-sedang);
+  border:1px solid var(--garis);
+  padding:4px 12px;
+  border-radius:999px;
+  font-size:12.5px;
+  font-weight:600;
+  margin-bottom:10px;
+}
+.head h1{
+  font-size:clamp(24px,3.2vw,32px);
+  color:var(--pink-tua);
+  line-height:1.22;
+  margin-bottom:6px;
+}
+.head p{color:var(--redam)}
+
+.blok{margin-bottom:26px}
+.blok h3{
+  font-size:16px;
+  color:var(--pink-sedang);
+  margin-bottom:10px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.frame{
+  border:1.5px solid var(--garis);
+  background:var(--putih);
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 8px 24px rgba(236,72,153,.07);
+}
+.frame iframe{display:block;width:100%;height:100%;border:0}
+.kosong{
+  display:grid;
+  place-items:center;
+  text-align:center;
+  gap:6px;
+  padding:28px;
+  min-height:190px;
+  background:repeating-linear-gradient(135deg,#fce7f3 0 12px,#fff5f9 12px 24px);
+  color:var(--redam);
+  font-size:14px;
+}
+.kosong code{background:var(--putih);padding:2px 8px;border-radius:4px;border:1px solid var(--garis);color:var(--pink-tua)}
+
+.aksi{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}
+.tombol{
+  display:inline-block;
+  padding:10px 18px;
+  border-radius:10px;
+  font-weight:600;
+  font-size:14px;
+  text-decoration:none;
+  border:2px solid var(--pink-cerah);
+  color:var(--pink-sedang);
+  background:var(--putih);
+  transition:all .2s ease;
+}
+.tombol:hover{background:var(--pink-lembut);transform:translateY(-1px)}
+.tombol.utama{
+  background:linear-gradient(120deg,#ec4899,#db2777);
+  border-color:transparent;
+  color:#fff;
+  box-shadow:0 6px 16px rgba(236,72,153,.24);
+}
+.tombol.utama:hover{background:linear-gradient(120deg,#db2777,#be185d)}
+.tombol.mati{border-style:dashed;border-color:var(--garis);color:var(--redam);pointer-events:none}
+
+/* Kartu & Tabel */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-bottom:26px}
+.card{
+  background:var(--putih);
+  border:1.5px solid var(--garis);
+  border-radius:14px;
+  padding:18px;
+  box-shadow:0 6px 18px rgba(236,72,153,.05);
+}
+.card small{color:var(--pink-cerah);font-size:12.5px;font-weight:600;display:block;margin-bottom:4px}
+.card strong{color:var(--pink-tua);font-size:16px;display:block;margin-bottom:6px}
+.card p{font-size:14px;color:var(--teks)}
+
+.alur{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+  background:var(--putih);
+  border:1.5px solid var(--garis);
+  padding:16px;
+  border-radius:14px;
+  margin-bottom:26px;
+  font-size:14px;
+}
+.alur span{
+  background:var(--pink-lembut);
+  color:var(--pink-tua);
+  font-weight:600;
+  padding:6px 12px;
+  border-radius:8px;
+  border:1px solid var(--garis);
+}
+.alur b{color:var(--pink-cerah)}
+
+.rekap-bar{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:12px 16px;
+  background:#fdf2f8;
+  border-bottom:1px solid var(--garis);
+  font-size:13.5px;
+}
+.rekap-bar strong{color:var(--pink-tua)}
+.btn-mini{
+  padding:6px 12px;
+  border-radius:8px;
+  border:1px solid var(--pink-cerah);
+  background:var(--putih);
+  color:var(--pink-sedang);
+  font-family:inherit;
+  font-size:12.5px;
+  font-weight:600;
+  cursor:pointer;
+  transition:all .2s ease;
+}
+.btn-mini:hover{background:var(--pink-cerah);color:#fff}
+
+.tbl-wrap{
+  overflow-x:auto;
+  background:var(--putih);
+  border:1.5px solid var(--garis);
+  border-radius:14px;
+  margin-bottom:26px;
+  box-shadow:0 6px 18px rgba(236,72,153,.05);
+}
+table{width:100%;border-collapse:collapse;font-size:13.5px;text-align:left}
+th,td{padding:11px 14px;border-bottom:1px solid #fce7f3;vertical-align:top}
+th{background:var(--pink-lembut);color:var(--pink-tua);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+code{background:#fdf2f8;color:var(--pink-sedang);padding:2px 6px;border-radius:5px;font-size:12.5px}
+
+@media (max-width:760px){
+  .side{transform:translateX(-100%);box-shadow:0 0 40px rgba(0,0,0,.35)}
+  body.buka .side{transform:none}
+  body.buka .scrim{display:block;position:fixed;inset:0;background:rgba(59,29,46,.45);z-index:30}
+  .burger{display:block}
+  main{margin-left:0;padding-top:68px}
+  .tombol{width:100%;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- Template SVG Kupu-Kupu -->
+<svg width="0" height="0" style="position:absolute;">
+  <defs>
+    <g id="butterfly-pink" viewBox="0 0 64 64">
+      <path d="M32 30 C24 14, 6 10, 8 25 C9 33, 21 34, 30 33 C21 36, 12 43, 17 50 C22 56, 30 47, 32 36 Z" fill="#f472b6"/>
+      <path d="M32 30 C40 14, 58 10, 56 25 C55 33, 43 34, 34 33 C43 36, 52 43, 47 50 C42 56, 34 47, 32 36 Z" fill="#ec4899"/>
+      <circle cx="17" cy="24" r="3" fill="#fbcfe8"/>
+      <circle cx="47" cy="24" r="3" fill="#fbcfe8"/>
+      <ellipse cx="32" cy="34" rx="2.4" ry="12" fill="#831843"/>
+      <path d="M31 23 C28 17, 25 16, 23 17 M33 23 C36 17, 39 16, 41 17" stroke="#831843" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+    </g>
+  </defs>
+</svg>
+
+<svg class="bg-butterfly b1" viewBox="0 0 64 64"><use href="#butterfly-pink"/></svg>
+<svg class="bg-butterfly b2" viewBox="0 0 64 64"><use href="#butterfly-pink"/></svg>
+
+<button class="burger" id="burger" aria-label="Buka menu" aria-controls="side" aria-expanded="false">&#9776;</button>
+<div class="scrim" id="scrim"></div>
+<nav class="side" id="side" aria-label="Menu utama"></nav>
+<main id="main" tabindex="-1"></main>
+
+<script>
+const CONFIG = {
+  nama: "Nor Alya Rahma Dewi",
+  inisial: "NA",
+  subInfo: "Tugas 4 • Sistem KUB",
+  kelompok: "Inventaris & Aktivitas Kelompok — KUB",
+  regulasi: "PERKA BRSDM Nomor 4/PER-BRSDM/2019",
+  portalKelompokUrl: "",
+
+  /* Navigasi ke halaman-halaman portal utama */
+  menuUtama: [
+    { label: "← Kembali ke Portal Tugas", url: "index.html", isHome: true },
+    { label: "Tugas 1 (Biodata Diri)", url: "tugas1.html" },
+    { label: "Tugas 2 (Form & Dashboard)", url: "biodatapengguna.html" },
+    { label: "Tugas 3 (Survey OVO)", url: "tugas3.html" }
+  ],
+
+  halaman: [
+    {
+      id: "beranda",
+      grup: "Ringkasan Tugas 4",
+      judul: "Beranda & Alur Sistem",
+      desc: "Sistem Informasi Administrasi KUB untuk modul Inventaris Kelompok dan Aktivitas Kelompok beserta survei kepuasan pengguna berbasis Google Form, Google Spreadsheet, dan Looker Studio."
+    },
+    {
+      id: "inventaris",
+      grup: "Modul Tugas Individu",
+      judul: "1. Inventaris Kelompok",
+      desc: "Pencatatan daftar barang, sarana, dan prasarana milik KUB (PERKA BRSDM No. 4/PER-BRSDM/2019), lengkap dengan rekap spreadsheet, visualisasi Looker Studio, dan survei tingkat kepuasan.",
+      formLabel: "Formulir Inventaris Kelompok (Google Form)",
+      sheetLabel: "Laporan & Rekap Data Inventaris (Google Spreadsheet)",
+      lookerLabel: "Visualisasi Data Inventaris (Looker Studio)",
+      aksi: [
+        {
+          label: "📝 Buka Google Form Inventaris",
+          url: "https://docs.google.com/forms/d/e/1FAIpQLSdhi_BS4_bQzxI0gqHgiQYzh7gzX8ylM2giq6C36hg1y2ljIA/viewform?usp=sharing&ouid=105407487912788051624",
+          utama: true
+        },
+        {
+          label: "📊 Lihat Sheet Inventaris",
+          url: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSqgNUH-wVH64OLMrBWJdJaO3hrQwqpA-qM8y0gwXNSpTpF7Q-gu9lrXz9OPQ0--W3HQ-GWcoz1yXcu/pubhtml?widget=true&headers=false"
+        },
+        {
+          label: "📈 Buka Looker Studio",
+          url: "https://datastudio.google.com/embed/reporting/94a4dbd8-d215-4d28-ab88-5c111f81847b/page/page_12345"
+        },
+        {
+          label: "💬 Buka Form Kepuasan",
+          url: "https://docs.google.com/forms/d/e/1FAIpQLScr2VLH2rU7fgEqA5BSSmb4wyHotrcJgHeuONj7MDxYcCH-BA/viewform?usp=header"
+        },
+        {
+          label: "📋 Lihat Sheet Kepuasan",
+          url: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSGvA8JOfDpm8tbJfpveC9LAHdZqPVIxtn_HBlNChHmGg9dYTKmA412FmDeP-uGuPT-PaanT8ZfrGZE/pubhtml?widget=true&headers=false"
+        }
+      ],
+      formEmbed: "https://docs.google.com/forms/d/e/1FAIpQLSdhi_BS4_bQzxI0gqHgiQYzh7gzX8ylM2giq6C36hg1y2ljIA/viewform?embedded=true",
+      sheetEmbed: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSqgNUH-wVH64OLMrBWJdJaO3hrQwqpA-qM8y0gwXNSpTpF7Q-gu9lrXz9OPQ0--W3HQ-GWcoz1yXcu/pubhtml?widget=true&headers=false",
+      lookerEmbed: "https://datastudio.google.com/embed/reporting/94a4dbd8-d215-4d28-ab88-5c111f81847b/page/page_12345",
+      kepuasan: {
+        formEmbed: "https://docs.google.com/forms/d/e/1FAIpQLScr2VLH2rU7fgEqA5BSSmb4wyHotrcJgHeuONj7MDxYcCH-BA/viewform?embedded=true",
+        sheetEmbed: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSGvA8JOfDpm8tbJfpveC9LAHdZqPVIxtn_HBlNChHmGg9dYTKmA412FmDeP-uGuPT-PaanT8ZfrGZE/pubhtml?widget=true&headers=false"
+      },
+      kolomLabel: "Struktur Field Database Inventaris (Sesuai PERKA BRSDM 4/2019)",
+      kolomStandar: [
+        "Timestamp",
+        "Token & Nama KUB (contoh: KUB-13Jun / KUB USAHA MAKMUR)",
+        "Nama Barang / Sarana Prasarana",
+        "Merk / Tipe / Spesifikasi",
+        "Tahun Perolehan",
+        "Jumlah & Satuan",
+        "Sumber Perolehan (Bantuan Pemerintah / Swadaya)",
+        "Kondisi Barang (Baik / Rusak Ringan / Rusak Berat)",
+        "Keterangan"
+      ]
+    },
+    {
+      id: "aktivitas",
+      grup: "Modul Tugas Individu",
+      judul: "2. Aktivitas Kelompok",
+      desc: "Pencatatan kegiatan dan aktivitas operasional KUB (PERKA BRSDM No. 4/PER-BRSDM/2019), lengkap dengan rekap spreadsheet, visualisasi Looker Studio, dan survei tingkat kepuasan.",
+      formLabel: "Formulir Aktivitas Kelompok (Google Form)",
+      sheetLabel: "Laporan & Rekap Data Aktivitas (Google Spreadsheet)",
+      lookerLabel: "Visualisasi Data Aktivitas (Looker Studio)",
+      aksi: [
+        {
+          label: "📝 Buka Google Form Aktivitas",
+          url: "https://docs.google.com/forms/d/e/1FAIpQLSeMl0mcpFXwasv0HaI8m2olR_V3rGj7v9pL4hcGVp6zbV_kkg/viewform?usp=sharing&ouid=105407487912788051624",
+          utama: true
+        },
+        {
+          label: "📊 Lihat Sheet Aktivitas",
+          url: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ8S8ngUFm6UcXuj-lDOeZLrBFwm6NjMexHaH5WS7ZNomYw39JwNpAIdCBbKQBkhZ5f4QXsaxZLdnha/pubhtml?widget=true&headers=false"
+        },
+        {
+          label: "📈 Buka Looker Studio Aktivitas",
+          url: "https://datastudio.google.com/embed/reporting/1dacb20b-0ac1-4346-8572-d1fb57fb5763/page/page_12345"
+        },
+        {
+          label: "💬 Buka Form Kepuasan",
+          url: "https://docs.google.com/forms/d/e/1FAIpQLSeahsaYK1Qize6PG5PCtSFDdLBvs9ZtU-ntxTPjM_e3VgCR-A/viewform?usp=sharing&ouid=105407487912788051624"
+        },
+        {
+          label: "📋 Lihat Sheet Kepuasan",
+          url: "https://docs.google.com/spreadsheets/d/1vtlshsHlp1k8pl8RnflbWPlXldLOlUiwmUj7Uv90Z4c/edit?usp=sharing"
+        }
+      ],
+      formEmbed: "https://docs.google.com/forms/d/e/1FAIpQLSeMl0mcpFXwasv0HaI8m2olR_V3rGj7v9pL4hcGVp6zbV_kkg/viewform?embedded=true",
+      sheetEmbed: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ8S8ngUFm6UcXuj-lDOeZLrBFwm6NjMexHaH5WS7ZNomYw39JwNpAIdCBbKQBkhZ5f4QXsaxZLdnha/pubhtml?widget=true&headers=false",
+      lookerEmbed: "https://datastudio.google.com/embed/reporting/1dacb20b-0ac1-4346-8572-d1fb57fb5763/page/page_12345",
+      kepuasan: {
+        formEmbed: "https://docs.google.com/forms/d/e/1FAIpQLSeahsaYK1Qize6PG5PCtSFDdLBvs9ZtU-ntxTPjM_e3VgCR-A/viewform?embedded=true",
+        sheetEmbed: "https://docs.google.com/spreadsheets/d/1vtlshsHlp1k8pl8RnflbWPlXldLOlUiwmUj7Uv90Z4c/edit?usp=sharing"
+      },
+      kolomLabel: "Struktur Field Database Aktivitas Kelompok (Sesuai PERKA BRSDM 4/2019)",
+      kolomStandar: [
+        "Timestamp",
+        "Token & Nama KUB",
+        "Tanggal Pelaksanaan Aktivitas",
+        "Nama / Jenis Aktivitas Kelompok",
+        "Lokasi Kegiatan",
+        "Jumlah Peserta / Anggota Terlibat",
+        "Hasil / Capaian Aktivitas",
+        "Keterangan / Dokumentasi"
+      ]
+    }
+  ]
+};
+
+const $ = s => document.querySelector(s);
+const side = $("#side"), main = $("#main");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function buildMenu(){
+  let html = `<div class="brand"><b>${esc(CONFIG.inisial)}</b><span>${esc(CONFIG.nama)}<small>${esc(CONFIG.subInfo)}</small></span></div>`;
+  let g = "";
+  CONFIG.halaman.forEach(h => {
+    if(h.grup !== g){ g = h.grup; html += `<h2>${esc(g)}</h2>`; }
+    html += `<a href="#${h.id}" data-id="${h.id}">${esc(h.judul)}</a>`;
+  });
+
+  if(CONFIG.menuUtama && CONFIG.menuUtama.length){
+    html += `<h2>Website Utama</h2>`;
+    CONFIG.menuUtama.forEach(m => {
+      html += `<a href="${esc(m.url)}" class="${m.isHome ? "back-home" : ""}">${esc(m.label)}</a>`;
+    });
+  }
+
+  if(CONFIG.portalKelompokUrl){
+    html += `<h2>Tautan Kelompok</h2><a href="${esc(CONFIG.portalKelompokUrl)}" target="_blank" rel="noopener noreferrer">&larr; Portal Utama KUB</a>`;
+  }
+  side.innerHTML = html;
+}
+
+function refreshSheet(btn){
+  const frame = btn.closest(".frame").querySelector("iframe");
+  if(!frame) return;
+  const url = frame.dataset.src;
+  btn.disabled = true;
+  btn.textContent = "Memuat ulang...";
+  frame.src = "about:blank";
+  setTimeout(() => {
+    frame.src = url;
+    btn.disabled = false;
+    btn.innerHTML = "&#8635; Muat Ulang Data";
+  }, 150);
+}
+
+function renderFrame(label, url, tinggi, isLooker = false){
+  if(!url){
+    return `<div class="blok"><h3>🦋 ${esc(label)}</h3>
+      <div class="frame kosong">
+        <strong>Tautan ${esc(label)} belum diisi</strong>
+        <span>Tempel URL embed pada variabel <code>CONFIG</code> di file <code>tugas4.html</code>.</span>
+      </div></div>`;
+  }
+  if(url.includes("/spreadsheets/")){
+    return `<div class="blok"><h3>🦋 ${esc(label)}</h3>
+      <div class="frame">
+        <div class="rekap-bar">
+          <strong>Live Google Spreadsheet (Terhubung Otomatis dengan Google Form)</strong>
+          <button type="button" class="btn-mini" onclick="refreshSheet(this)">&#8635; Muat Ulang Data</button>
+        </div>
+        <div style="height:${tinggi}px">
+          <iframe src="${esc(url)}" data-src="${esc(url)}" title="${esc(label)}" loading="lazy" allowfullscreen></iframe>
+        </div>
+      </div></div>`;
+  }
+  const sandboxAttr = isLooker
+    ? ' sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"'
+    : '';
+  return `<div class="blok"><h3>🦋 ${esc(label)}</h3>
+    <div class="frame" style="height:${tinggi}px">
+      <iframe src="${esc(url)}" title="${esc(label)}" loading="lazy" allowfullscreen${sandboxAttr}></iframe>
+    </div></div>`;
+}
+
+function renderBeranda(h){
+  return `
+    <header class="head">
+      <span class="badge">🦋 Tugas 4 Individu &bull; ${esc(CONFIG.kelompok)}</span>
+      <h1>${esc(h.judul)}</h1>
+      <p>${esc(h.desc)}</p>
+    </header>
+    <div class="aksi">
+      <a class="tombol" href="index.html">&larr; Kembali ke Portal Tugas</a>
+      <a class="tombol utama" href="#inventaris">1. Buka Inventaris Kelompok &rarr;</a>
+      <a class="tombol utama" href="#aktivitas">2. Buka Aktivitas Kelompok &rarr;</a>
+    </div>
+    <div class="cards">
+      <div class="card"><small>Mahasiswa</small><strong>${esc(CONFIG.nama)}</strong><p>Portal Tugas &mdash; Pink Butterfly Theme</p></div>
+      <div class="card"><small>Landasan Peraturan</small><strong>PERKA BRSDM KP</strong><p>${esc(CONFIG.regulasi)}</p></div>
+      <div class="card"><small>Cakupan Subsistem</small><strong>2 Modul Administrasi KUB</strong><p>1. Inventaris Kelompok &amp; 2. Aktivitas Kelompok beserta Survei Kepuasan.</p></div>
+    </div>
+    <div class="blok">
+      <h3>🦋 Alur Sistem Informasi Manajemen KUB</h3>
+      <div class="alur">
+        <span>1. Input Data (Google Form)</span><b>&rarr;</b>
+        <span>2. Database &amp; Rekap (Google Sheet)</span><b>&rarr;</b>
+        <span>3. Visualisasi Dashboard (Looker Studio)</span><b>&rarr;</b>
+        <span>4. Evaluasi Kepuasan Pengguna</span>
+      </div>
+    </div>`;
+}
+
+function renderModul(h){
+  let html = `<header class="head">
+    <span class="badge">🦋 ${esc(CONFIG.regulasi)}</span>
+    <h1>${esc(h.judul)}</h1>
+    <p>${esc(h.desc)}</p>
+  </header>`;
+
+  if(h.aksi){
+    html += `<div class="aksi">` + h.aksi.map(a =>
+      a.url ? `<a class="tombol${a.utama?" utama":""}" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">${esc(a.label)}</a>`
+            : `<span class="tombol mati">${esc(a.label)} (URL belum diisi)</span>`
+    ).join("") + `</div>`;
+  }
+
+  /* 1. Google Form */
+  html += renderFrame(h.formLabel || "Formulir Pengisian (Google Form)", h.formEmbed, 640);
+
+  /* 2. Google Spreadsheet */
+  html += renderFrame(h.sheetLabel || "Laporan & Rekap Data (Google Spreadsheet)", h.sheetEmbed, 500);
+
+  /* 3. Looker Studio */
+  html += renderFrame(h.lookerLabel || "Visualisasi Data (Looker Studio)", h.lookerEmbed, 580, true);
+
+  /* 4 & 5. Form & Spreadsheet Tingkat Kepuasan */
+  if(h.kepuasan){
+    html += renderFrame("Formulir Tingkat Kepuasan (Google Form)", h.kepuasan.formEmbed, 640);
+    html += renderFrame("Hasil Pengisian Tingkat Kepuasan (Google Spreadsheet)", h.kepuasan.sheetEmbed, 500);
+  }
+
+  if(h.kolomStandar){
+    html += `<div class="blok"><h3>🦋 ${esc(h.kolomLabel || "Struktur Field Database (Sesuai PERKA BRSDM 4/2019)")}</h3>
+      <div class="tbl-wrap"><table><thead><tr><th>No</th><th>Kolom / Atribut Data</th></tr></thead><tbody>` +
+      h.kolomStandar.map((k,i) => `<tr><td>${i+1}</td><td>${esc(k)}</td></tr>`).join("") +
+      `</tbody></table></div></div>`;
+  }
+  return html;
+}
+
+function render(id){
+  const h = CONFIG.halaman.find(x => x.id === id) || CONFIG.halaman[0];
+  document.title = h.judul + " | Tugas 4 KUB";
+  side.querySelectorAll("a[data-id]").forEach(a => {
+    if(a.dataset.id === h.id) a.setAttribute("aria-current","page");
+    else a.removeAttribute("aria-current");
+  });
+  main.innerHTML = (h.id === "beranda") ? renderBeranda(h) : renderModul(h);
+  window.scrollTo(0,0);
+  closeMenu();
+}
+
+function route(){ render(location.hash.slice(1) || CONFIG.halaman[0].id); }
+function closeMenu(){ document.body.classList.remove("buka"); $("#burger").setAttribute("aria-expanded","false"); }
+$("#burger").addEventListener("click", () => {
+  const open = document.body.classList.toggle("buka");
+  $("#burger").setAttribute("aria-expanded", open);
+});
+$("#scrim").addEventListener("click", closeMenu);
+window.addEventListener("hashchange", route);
+buildMenu(); route();
+</script>
+</body>
+</html>
